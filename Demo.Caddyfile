@@ -1,0 +1,15 @@
+{
+ admin off
+ persist_config off
+ auto_https off
+}
+http://192.168.100.56:8196 {
+ bind 192.168.100.56
+ @lan remote_ip 192.168.100.0/24
+ handle @lan {
+  root * {$HOME}/homefinance/dist
+  header Cache-Control "no-store"
+  file_server
+ }
+ respond 403
+}

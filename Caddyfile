@@ -1,0 +1,24 @@
+{
+ admin off
+ persist_config off
+ auto_https off
+}
+http://192.168.100.56:8196 {
+ bind 192.168.100.56
+ @lan remote_ip 192.168.100.0/24
+ handle @lan {
+  root * {$HOME}/homefinance/live
+  header Cache-Control "no-store"
+  handle /webhook/homefinance/v1/transactions {
+   reverse_proxy 127.0.0.1:5678 {
+    header_up X-HomeFinance-Key {$HF_KEY}
+    header_up -Cookie
+    header_up -Authorization
+    header_down -Set-Cookie
+    header_down -Access-Control-Allow-Origin
+   }
+  }
+  file_server
+ }
+ respond 403
+}
