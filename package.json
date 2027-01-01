@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests/*.mjs",
-    "preview": "vite preview"
+    "start": "node server.mjs",
+    "preview": "node server.mjs",
+    "preview:static": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.3",

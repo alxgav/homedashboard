@@ -19,3 +19,12 @@ Node 22.13+ или 24, npm ci, npm run dev. По умолчанию исполь
 HomeFinance API опубликован отдельно. Узлы Get Faktury и Get Bolt читают Invoices и Bolt invoicies. Append объединяет потоки, Transactions преобразует строки. Правила разбора находятся в n8n/normalize.js. Номер фактуры или время поездки служат для выявления повторов. При неверной валюте или формате строк преобразование останавливается. Без валюты подразумевается PLN. При открытии выбирается последний год с данными, если в настройках не задан другой период.
 
 Для восстановления node n8n/generate.mjs создаёт приватный шаблон n8n/HomeFinance.json из локального Telegram Home Bot.json. После импорта требуется привязать Header Auth, проверить Google Sheets Credentials и исключить конфликт путей с действующим workflow.
+
+## HomeDroid Deployments (8197)
+
+- Branch `master`, runtime Node.js 24, port `8197`.
+- Build command `npm ci && npm run build`, environment `VITE_DATA_SOURCE=api`.
+- Start command `npm start`. Прежняя команда `npm run preview -- --host 0.0.0.0 --port 8197` также запускает server.mjs. Для локального просмотра статики доступен `npm run preview:static`.
+- Сервер отдаёт dist и проксирует только GET /webhook/homefinance/v1/transactions на 127.0.0.1:5678. Ключ берётся из HF_KEY или файла HF_KEY_FILE (по умолчанию /srv/.homefinance-key в Alpine, права 600). При ротации синхронизировать с Header Auth в n8n и перезапустить приложение. Не использовать префикс VITE_ для ключей.
+- Доступ без личного входа для домашней сети 192.168.100.0/24 и localhost. При смене адреса телефона обновить address в server.mjs. Не включать публичные туннели.
+- Для обновления из GitHub при выключенном Auto Deploy нажать Redeploy. Отдельный Caddy на 8196 продолжает работать независимо.
